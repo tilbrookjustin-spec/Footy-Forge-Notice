@@ -16,11 +16,16 @@ span{color:#ffcd62;white-space:nowrap}
 a{background:#ffcd62;border-radius:14px;color:#151109;font-weight:750;text-decoration:none;padding:16px 26px;font-size:clamp(1rem,3.8vw,1.18rem)}
 a:hover{background:#ffe2a1}a:focus-visible{outline:3px solid white;outline-offset:5px}
 @media(max-height:400px){img{width:60px}h1{font-size:1.85rem;margin:15px 0}}
+.finder{display:flex;align-items:center;text-align:left;gap:16px;margin-top:24px;width:min(100%,430px);padding:15px;background:#121c29;color:#fff;border:1px solid #495062;box-shadow:0 12px 36px #0004}
+.finder:hover{background:#1e293c}.finder:before{content:"";width:82px;height:68px;flex:none;border-radius:9px;background:center/cover url(/stadium/ground.jpg)}
+.finder small{display:block;font-size:11px;letter-spacing:.14em;color:#ffcd62;margin-bottom:6px}.finder b{font-size:18px;line-height:1.2}.finder:after{content:"→";color:#ffcd62;margin-left:auto}
+@media(max-width:400px){.finder{gap:10px;padding:11px}.finder:before{width:57px;height:55px}.finder b{font-size:16px}}
 </style>
 </head>
 <body><main>
 <img src="/footy-forge-icon-192.png" alt="" width="192" height="192">
 <h1>Footy Forge has moved to the <span>App Store.</span></h1>
 <a href="https://apps.apple.com/au/app/footy-forge/id6852977324">Get Footy Forge on iPhone</a>
+<a class="finder" href="/stadium/"><div><small>FOOTY FORGE STADIUM</small><b>Check if you’re in the stadium</b></div></a>
 </main></body>
 </html>

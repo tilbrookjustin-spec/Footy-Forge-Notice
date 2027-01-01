@@ -26,6 +26,7 @@ self.addEventListener('fetch', event => {
   const u = new URL(r.url);
   if (u.origin !== self.location.origin) return;
   const read = r.method === 'GET' || r.method === 'HEAD';
+  if (read && /^\/stadium(?:\/|\/(?:index\.html|ground\.jpg|chair\.jpg|seats\.json))?$/.test(u.pathname)) return;
   // Leave update requests alone so that a replacement worker can still take over.
   if (read && /^\/(?:sw\.js|favicon\.ico|apple-touch-icon\.png|footy-forge-icon-(?:192|512)\.png|howzat\/shared\/VOICE-CREDITS\.txt|email-unsubscribe\.js)$/.test(u.pathname)) return;
   if (read && /^\/(?:|index\.html|(?:privacy|support|contact|account|delete-account|email-unsubscribe)(?:\.html|\/(?:index\.html)?)?)$/.test(u.pathname)) {

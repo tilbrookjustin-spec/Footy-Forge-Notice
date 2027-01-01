@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#060e19"><meta name="referrer" content="no-referrer">
+<title>Find your seat | Footy Forge Stadium</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#060e19;color:#fffaf2;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main,header{max-width:960px;margin:auto;padding:0 20px}
+header{display:flex;align-items:center;justify-content:space-between;padding-block:20px}
+header a{display:flex;align-items:center;gap:10px;color:white;font-size:14px;text-decoration:none;font-weight:800}
+header img{border-radius:12px}
+small,.tag{font-size:11px;letter-spacing:.13em;font-weight:800;color:#ffd277}
+a{color:#ffd277}h1,h2,p{margin:0}
+h1{font-size:clamp(40px,5vw,62px);letter-spacing:-.055em;line-height:1;margin:10px 0 16px}
+h2{font-size:24px;line-height:1.15;letter-spacing:-.04em;margin-bottom:12px}
+p,li{color:#c5d2e0}
+.grid{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:30px;padding:26px 0}
+.arena{border-radius:24px;overflow:hidden;background:#102138;box-shadow:0 18px 32px #0002}
+.arena img{width:100%;display:block;aspect-ratio:1.3;object-fit:cover}
+.fig{display:flex;align-items:baseline;gap:8px;padding:15px 20px 6px}.fig b{font-size:32px;line-height:1;color:#ffd277}.fig span{font-size:15px}
+meter{display:block;width:calc(100% - 40px);height:14px;margin:0 20px 18px;accent-color:#ffcb55}
+label{display:block;font-size:14px;font-weight:bold;margin:18px 0 7px}
+input,button,.button{font:inherit;color:white;border-radius:12px;padding:14px;border:1px solid #48596f;background:#0e1a2a;min-width:0}
+form{display:flex;gap:8px}
+input{flex:1}button,.button{background:#ffcd62;color:#100f0b;border:0;font-weight:750;cursor:pointer;text-align:center;text-decoration:none}
+button:hover,.button:hover{background:#ffdfa1}button:disabled{opacity:.6}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid white;outline-offset:3px}
+#msg{font-size:15px;color:#ffda8a;margin-top:10px}
+.panel{padding:24px;background:#101e30;border-radius:18px;border:1px solid #24364b;margin:16px 0}
+ol{padding-left:22px}li{padding:4px}strong{color:white}
+details,footer{color:#abc0d1;font-size:14px;margin:18px 0}
+summary{cursor:pointer;color:white;font-weight:700}details p{margin-top:10px}
+#pass{max-width:400px;margin:15px auto 30px}
+canvas{width:100%;display:block;border-radius:18px}
+#pass button{width:100%;margin-top:12px}footer{padding:8px 0 26px;display:flex;gap:20px;flex-wrap:wrap}
+@media(max-width:700px){header{padding-block:12px}.grid{display:flex;flex-direction:column;gap:15px;padding:0 0 6px;align-items:stretch}.arena{position:relative}.arena img{height:clamp(146px,25svh,240px);object-fit:cover;object-position:50% 46%}.fig{padding:10px 16px 3px}.fig b{font-size:24px}meter{margin-bottom:10px}.panel{padding:19px}h1{margin:6px 0 10px}header small{font-size:10px}}
+</style>
+</head>
+<body>
+<header><a href="/"><img src="/footy-forge-icon-192.png" width="40" height="40" alt="">FOOTY FORGE</a><small>VIRTUAL STADIUM</small></header>
+<main>
+<div class="grid">
+<div class="arena"><img src="./ground.jpg" alt="Floodlit Footy Forge cricket ground with three tiers of seating">
+<div class="fig"><b id="count">…</b><span>of 100,000 seats filled</span></div><meter id="capacity" min="0" max="100000" value="0" aria-label="Seats filled"></meter></div>
+<section><div class="tag">THE FIRST 100,000</div><h1>Find your seat</h1>
+<p>Already commented? Check your Instagram handle once we’ve verified your follow and your comment.</p>
+<label for="handle">Instagram handle</label>
+<form id="form"><input id="handle" placeholder="@yourhandle" maxlength="31" autocapitalize="off" autocomplete="off" spellcheck="false" required><button id="go">Find seat</button></form>
+<p id="msg" role="status"></p>
+</section></div>
+<div id="pass" hidden><canvas width="1080" height="1440" id="ticket" aria-label="Personalised virtual stadium ticket"></canvas><button id="download">Save or share ticket</button></div>
+<section class="panel"><h2>How to get in</h2>
+<ol><li>Follow <a href="https://www.instagram.com/footyforgegame/" rel="noopener">@footyforgegame</a> on Instagram</li><li>Comment <strong>SEAT</strong> on the stadium launch reel</li></ol>
+<p>Both steps are required. Likes are optional. We check entries in batches, so your seat won’t appear straight away. One free virtual seat per account. The first 1,000 verified members get gold tickets.</p></section>
+<details><summary>How does the register work?</summary><p>Seats are assigned in verification order. Entering a handle here only checks the register. It cannot reserve a seat. This is a virtual supporter ticket with no cash value or admission to a physical event. This project is run by Footy Forge independently of Instagram.</p></details>
+<details><summary>Privacy, handle changes and removal</summary><p>By entering, you agree that anyone who knows your Instagram handle can look up your virtual ticket. Footy Forge keeps a private record of handles, verification and seat assignments. We use initials instead of copying profile photos. Searches run on your device. The public register contains coded lookup values and seat numbers, never a list of names. Someone could test guesses against those codes. Earlier versions may remain in website history.</p><p>To correct or remove a listing, message <a href="https://www.instagram.com/footyforgegame/">@footyforgegame</a> from your account or <a href="/support/">contact support</a>. Never send a password.</p></details>
+<footer><a href="/">Home</a><a href="/privacy/">Privacy</a><a href="/support/">Support</a><a href="https://apps.apple.com/au/app/footy-forge/id6852977324">App Store</a></footer>
+</main>
+<script>
+const el=id=>document.getElementById(id)
+function address(n){
+ let i=(n-1)%1000,bay=Math.ceil(n/1000)
+ let [off,w,start]=i<240?[0,12,0]:i<560?[240,16,20]:[560,20,40]
+ let r=Math.floor((i-off)/w)+start
+ return [String(bay).padStart(2,'0'),(r<26?'':String.fromCharCode(64+Math.floor(r/26)))+String.fromCharCode(65+r%26),String((i-off)%w+1).padStart(2,'0')]
+}
+async function code(h,salt){
+ const enc=new TextEncoder()
+ const k=await crypto.subtle.importKey('raw',enc.encode(h),'PBKDF2',false,['deriveBits'])
+ let key=await crypto.subtle.deriveBits({name:'PBKDF2',salt:enc.encode(salt),iterations:120000,hash:'SHA-256'},k,128)
+ return Array.from(new Uint8Array(key),x=>x.toString(16).padStart(2,'0')).join('')
+}
+let ticket, data
+async function refresh(){
+ let r=await fetch('./seats.json',{cache:'no-store'})
+ if(!r.ok)throw Error()
+ const a=await r.json()
+ if(a.version!==1||!a.salt||!a.entries)throw Error()
+ el('count').textContent=Object.keys(a.entries).length.toLocaleString('en-AU')
+ el('capacity').value=Object.keys(a.entries).length
+ data=a
+}
+function printTicket(h,n){
+ const cv=el('ticket'),g=cv.getContext('2d'),colour=n<=1000?'#ffcd62':'#a7ddff',v=address(n)
+ g.fillStyle='#102138';g.fillRect(0,0,1080,1440)
+ const type=(s,x,y,z,col='#fff')=>{g.fillStyle=col;g.textAlign='center';g.font='bold '+z+'px Arial';g.fillText(s,x,y,980)}
+ type('FOOTY FORGE   /   STADIUM',540,106,52,colour)
+ g.drawImage(chair,0,154,1080,792)
+ type(v[2],540,275,38,'#412a08');g.fillStyle='#071326';g.beginPath();g.arc(540,523,113,0,Math.PI*2);g.fill()
+ type(h.slice(0,2).toUpperCase(),540,550,82,colour)
+ g.fillStyle='#081528';g.fillRect(0,846,1080,245)
+ type('@'+h,540,940,68)
+ type((n<=1000?'GOLD MEMBER':'STADIUM MEMBER')+'   /   '+String(n).padStart(6,'0'),540,1033,43,colour)
+ g.fillStyle=colour;g.fillRect(0,1091,1080,257)
+ v.forEach((value,i)=>{type(['BAY','ROW','SEAT'][i],180+360*i,1171,37,'#152538');type(value,180+360*i,1296,108,'#091728')})
+ type('FOOTYFORGE.COM.AU    /    VIRTUAL TICKET',540,1407,34)
+ ticket=n;el('pass').hidden=false
+}
+const chair=new Image();chair.src='./chair.jpg'
+el('form').onsubmit=async e=>{
+ e.preventDefault();let h=el('handle').value.trim().replace(/^@/,'').toLowerCase()
+ el('pass').hidden=true;el('go').disabled=true
+ try{
+ if(!/^(?!\.)(?!.*\.\.)(?!.*\.$)[a-z0-9._]{1,30}$/.test(h)){el('msg').textContent='Check your Instagram handle and try again.';return}
+ el('msg').textContent='Checking the register…'
+ await refresh()
+ const n=data.entries[await code(h,data.salt)]
+ if(!n){el('msg').textContent='No seat listed yet. If you’ve followed and commented SEAT, check back after the next batch.';return}
+ let [b,r,s]=address(n)
+ el('msg').textContent='Bay '+b+' · Row '+r+' · Seat '+s
+ await chair.decode();printTicket(h,n)
+ el('pass').scrollIntoView({behavior:'smooth',block:'nearest'})
+ }catch{el('msg').textContent='Unable to check right now. Please try again later.'}
+ finally{el('go').disabled=false}
+}
+el('download').onclick=()=>el('ticket').toBlob(async blob=>{
+ const file=new File([blob],'FootyForgeSeat'+ticket+'.png',{type:'image/png'})
+ if(navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file]});return}catch(e){if(e.name==='AbortError')return}}
+ let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+})
+refresh().catch(()=>el('count').textContent='Offline')
+</script></body></html>
