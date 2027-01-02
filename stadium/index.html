@@ -159,6 +159,9 @@ nav a{font-size:14px}
 #routes a:last-child{background:#ffcf65;color:#061425}
 @media(max-width:740px){.intro{font-size:15px;line-height:1.35;margin:0 0 12px}.mast{margin:12px 0 6px}#routes a{padding:10px 11px}#routes{gap:6px}#finder #demo{min-height:38px}}
 #routes[hidden]{display:none!important}
+#finder{grid-template-columns:minmax(245px,1fr) auto auto}
+#finder label[for="handle"]{position:static;clip-path:none;width:auto;height:auto;overflow:visible;grid-column:1/-1;line-height:1.35}
+@media(max-width:950px){#finder{grid-template-columns:minmax(0,1fr) auto}#finder label[for="handle"]{font-size:15px;margin-bottom:3px}}
 </style>
 </head>
 <body>
@@ -168,7 +171,7 @@ nav a{font-size:14px}
 <div class="numbers"><b id="count">…</b> / 100,000 <span>seats filled</span></div></div>
 
 <p class="intro">Tour the ground, pinpoint your seat and save your ticket.</p>
-<section id="finder"><label for="handle">Instagram handle</label>
+<section id="finder"><label for="handle">Enter your Instagram @ or TikTok @</label>
 <form id="form"><input id="handle" placeholder="@yourhandle" enterkeyhint="search" maxlength="31" autocapitalize="off" autocomplete="off" spellcheck="false" required><button id="go">Find seat</button></form>
 <div id="msg" role="status"></div><button class="link" id="demo">Take a stadium tour ↗</button> <a id="jump" hidden href="#ticketArea">View gold ticket ↓</a>
 </section>
@@ -200,10 +203,10 @@ nav a{font-size:14px}
 <div class="stub" id="ticketArea"><h3>Your member ticket</h3><div class="foil"><canvas width="1080" height="1620" id="ticket"></canvas></div><button id="download">Save or share ticket</button><a class="back" href="#pass">View seat map ↑</a></div>
 </div></div>
 <section class="panel" id="join"><h2>How to get in</h2>
-<p>Comment <strong>SEAT</strong> on a stadium reel from <a href="https://www.instagram.com/footyforgegame/" rel="noopener">@footyforgegame</a> on Instagram. Following and liking are optional.</p>
+<p>Comment <strong>SEAT</strong> on a Footy Forge stadium video on TikTok or on a reel from <a href="https://www.instagram.com/footyforgegame/" rel="noopener">@footyforgegame</a> on Instagram. Following and liking are optional.</p>
 <p>We add seats in batches, so yours may take a little while to appear. One free virtual seat per account. The first 1,000 members get gold tickets.</p></section>
-<details><summary>How does the register work?</summary><p>Seats are assigned in the order we process comments. Entering a handle here only checks the register. It cannot reserve a seat. This is a virtual supporter ticket with no cash value or admission to a physical event. This project is run by Footy Forge independently of Instagram.</p></details>
-<details><summary>Privacy, handle changes and removal</summary><p>By entering, you agree that anyone who knows your Instagram handle can look up your virtual ticket. Footy Forge keeps a private record of handles, Instagram account and comment IDs, reel IDs and seat assignments. Tickets show initials unless you’ve supplied a photo for public display. Anyone who knows your handle can view and save your ticket, including its photo. Searches run on your device. The public register contains coded lookup values and seat numbers, never a list of names. Someone could test guesses against those codes. Earlier versions may remain in website history.</p><p>To correct or remove a listing, message <a href="https://www.instagram.com/footyforgegame/">@footyforgegame</a> from your account or <a href="/support/">contact support</a>. Never send a password.</p></details>
+<details><summary>How does the register work?</summary><p>Seats are assigned in the order we process comments. Enter the username you commented with, with or without the @. Both platforms use the same register. It cannot reserve a seat. This is a virtual supporter ticket with no cash value or admission to a physical event. This project is run by Footy Forge independently of Instagram and TikTok.</p></details>
+<details><summary>Privacy, handle changes and removal</summary><p>By entering, you agree that anyone who knows your Instagram or TikTok handle can look up your virtual ticket. Footy Forge keeps a private record of handles, Instagram account and comment IDs, reel IDs and seat assignments. Tickets show initials unless you’ve supplied a photo for public display. Anyone who knows your handle can view and save your ticket, including its photo. Searches run on your device. The public register contains coded lookup values and seat numbers, never a list of names. Someone could test guesses against those codes. Earlier versions may remain in website history.</p><p>To correct or remove a listing, message <a href="https://www.instagram.com/footyforgegame/">@footyforgegame</a> from your account or <a href="/support/">contact support</a>. Never send a password.</p></details>
 <a href="#finder" class="back">↑ Back to seat search</a><footer><a href="/">Home</a><a href="/privacy/">Privacy</a><a href="/support/">Support</a><a href="https://apps.apple.com/au/app/footy-forge/id6852977324">App Store</a></footer>
 </main>
 <script>
@@ -397,11 +400,11 @@ el('form').onsubmit=async e=>{
  e.preventDefault();let h=el('handle').value.trim().replace(/^@/,'').toLowerCase()
  query++;me=null;el('routes').hidden=true;el('demo').hidden=false;clearMate();camera(null);el('jump').hidden=true;el('pass').hidden=true;el('go').disabled=true
  try{
- if(!/^(?!\.)(?!.*\.\.)(?!.*\.$)[a-z0-9._]{1,30}$/.test(h)){el('msg').textContent='Check your Instagram handle and try again.';return}
+ if(!/^(?!\.)(?!.*\.\.)(?!.*\.$)[a-z0-9._]{1,30}$/.test(h)){el('msg').textContent='Check your Instagram or TikTok username and try again.';return}
  el('msg').textContent='Checking the register…'
  await refresh()
  const n=data.entries[await code(h,data.salt)]
- if(!n){el('msg').textContent='No seat listed yet. If you’ve commented SEAT on a stadium reel, check back after the next batch.';return}
+ if(!n){el('msg').textContent='No seat listed yet. If you’ve commented SEAT on a stadium video, check back after the next batch.';return}
  let [b,r,s]=address(seatForMember(n))
  el('msg').textContent='Bay '+b+' · Row '+r+' · Seat '+s
  await Promise.all([chair.decode(),el("ground").decode()]);printTicket(h,n,await memberPhoto(h,n,data.salt))
