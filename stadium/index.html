@@ -35,13 +35,31 @@ summary{cursor:pointer;color:white;font-weight:700}details p{margin-top:10px}
 canvas{width:100%;display:block;border-radius:18px}
 #pass button{width:100%;margin-top:12px}footer{padding:8px 0 26px;display:flex;gap:20px;flex-wrap:wrap}
 @media(max-width:700px){header{padding-block:12px}.grid{display:flex;flex-direction:column;gap:15px;padding:0 0 6px;align-items:stretch}.arena{position:relative}.arena img{height:clamp(146px,25svh,240px);object-fit:cover;object-position:50% 46%}.fig{padding:10px 16px 3px}.fig b{font-size:24px}meter{margin-bottom:10px}.panel{padding:19px}h1{margin:6px 0 10px}header small{font-size:10px}}
+#pass{max-width:900px;scroll-margin-top:15px;margin:30px auto;overflow-wrap:anywhere}
+#member{font-size:16px;letter-spacing:0}#place{margin:6px 0 20px;font-size:clamp(21px,4vw,32px)}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.layout>div{min-width:0}
+#views{display:flex;background:#13263e;border-radius:14px;padding:5px;margin-bottom:14px}
+#views button{margin:0;flex:1;padding:10px 0;font-size:14px;color:#d5e4f9;background:none}
+#views button[aria-pressed=true]{background:#ffd16a;color:#091525}
+#locator{position:relative;overflow:hidden;border-radius:18px}
+#pulse{position:absolute;width:4%;aspect-ratio:1;border-radius:50%;border:2px solid #ffdc79;box-shadow:0 0 10px #ffb72d;transform:translate(-50%,-50%);animation:ripple 1.9s ease-out infinite;pointer-events:none}
+@keyframes ripple{0%{opacity:1;scale:1}100%{opacity:0;transform:translate(-50%,-50%) scale(2.8)}}
+@media(prefers-reduced-motion:reduce){#pulse{animation:none}}
+h3{font-size:22px;margin:24px 0 12px}
+#closeup{clip-path:inset(0 8% round 15px);width:119%;margin-left:-9.5%}
+.layout>div:first-child{overflow:hidden}
+.stub h3{margin:8px 0 22px}
+#ticket{filter:drop-shadow(0 12px 22px #0007)}
+#download{position:relative}
+@media(max-width:700px){.layout{display:block}#pass{max-width:440px}.stub h3{margin:24px 0 12px}}
 </style>
 </head>
 <body>
 <header><a href="/"><img src="/footy-forge-icon-192.png" width="40" height="40" alt="">FOOTY FORGE</a><small>VIRTUAL STADIUM</small></header>
 <main>
 <div class="grid">
-<div class="arena"><img src="./ground.jpg" alt="Floodlit Footy Forge cricket ground with three tiers of seating">
+<div class="arena"><img id="ground" src="./ground.jpg" alt="Floodlit Footy Forge cricket ground with three tiers of seating">
 <div class="fig"><b id="count">…</b><span>of 100,000 seats filled</span></div><meter id="capacity" min="0" max="100000" value="0" aria-label="Seats filled"></meter></div>
 <section><div class="tag">THE FIRST 100,000</div><h1>Find your seat</h1>
 <p>Already commented? Check your Instagram handle once we’ve verified your follow and your comment.</p>
@@ -49,7 +67,17 @@ canvas{width:100%;display:block;border-radius:18px}
 <form id="form"><input id="handle" placeholder="@yourhandle" maxlength="31" autocapitalize="off" autocomplete="off" spellcheck="false" required><button id="go">Find seat</button></form>
 <p id="msg" role="status"></p>
 </section></div>
-<div id="pass" hidden><canvas width="1080" height="1440" id="ticket" aria-label="Personalised virtual stadium ticket"></canvas><button id="download">Save or share ticket</button></div>
+<div id="pass" hidden>
+<div class="tag" id="member"></div><h2 id="place"></h2>
+<div class="layout">
+<div>
+<div id="views"><button>Ground</button><button>Your tier</button><button>Your row</button></div>
+<div id="locator"><canvas id="map" width="840" height="970"></canvas><span id="pulse" aria-hidden="true"></span></div>
+<h3>Your seat</h3>
+<canvas id="closeup" width="1080" height="792"></canvas>
+</div>
+<div class="stub"><h3>Your member ticket</h3><canvas width="1080" height="1620" id="ticket"></canvas><button id="download">Save or share ticket</button></div>
+</div></div>
 <section class="panel"><h2>How to get in</h2>
 <ol><li>Follow <a href="https://www.instagram.com/footyforgegame/" rel="noopener">@footyforgegame</a> on Instagram</li><li>Comment <strong>SEAT</strong> on the stadium launch reel</li></ol>
 <p>Both steps are required. Likes are optional. We check entries in batches, so your seat won’t appear straight away. One free virtual seat per account. The first 1,000 verified members get gold tickets.</p></section>
@@ -98,24 +126,146 @@ async function memberPhoto(h,n,salt){
  await pic.decode();return pic
  }catch{return null}
 }
+function drawMap(c,n,taken,mode){
+ const g=c.getContext('2d'),pi=Math.PI,ink='#061325',gold='#ffd16a',white='#f3f8ff',muted='#a1bbd6',blue='#69bcf8'
+ const [bay,row,seat]=address(n),i=(n-1)%1000,l=i<240?0:i<560?1:2,w=12+4*l,base=n-i+[0,240,560][l],r=Math.floor((n-base)/w),rows=l===2?22:20
+ const level=['Lower','Middle','Upper'][l],angle=pi/2+(+bay-1)*pi/50
+ function box(x,y,w,h,b,k=0){g.fillStyle=b;g.beginPath();g.roundRect(x,y,w,h,k);g.fill()}
+ function txt(s,x,y,z,b=white,a='center',weight=700){g.fillStyle=b;g.textAlign=a;g.font=weight+' '+z+'px Arial, sans-serif';g.fillText(s,x,y)}
+ function oval(x,y,u,v,b){g.fillStyle=b;g.beginPath();g.ellipse(x,y,u,v,0,0,2*pi);g.fill()}
+ function line(x,y,X,Y,b,d=2){g.strokeStyle=b;g.lineWidth=d;g.beginPath();g.moveTo(x,y);g.lineTo(X,Y);g.stroke()}
+ function shade(y,h,a,b){let k=g.createLinearGradient(0,y,0,y+h);k.addColorStop(0,a);k.addColorStop(1,b);return k}
+ function glow(x,y,r,col){let k=g.createRadialGradient(x,y,0,x,y,r);k.addColorStop(0,col);k.addColorStop(1,'transparent');oval(x,y,r,r,k)}
+ function pin(x,y,up){
+ el('pulse').style.left=x/8.4+'%';el('pulse').style.top=y/9.7+'%'
+ const t=y+(up?-81:81),px=Math.max(72,Math.min(768,x))
+ line(x,y,px,t,ink,9);line(x,y,px,t,gold,4);oval(x,y,15,15,ink);oval(x,y,10,10,gold);oval(x,y,4,4,'#fff8bf')
+ box(px-68,t-26,136,52,ink,26);box(px-65,t-23,130,46,gold,23);txt('YOU',px,t+9,26,ink)
+ }
+ box(0,0,840,970,shade(0,970,'#142e4b','#06101f'))
+ txt('FOOTY FORGE    /    STADIUM',40,57,23,gold,'left')
+ txt(level+' tier',800,57,25,white,'right')
+ txt('Bay '+bay+'   /   Row '+row+'   /   Seat '+seat,40,124,43,white,'left')
+ line(40,160,800,160,'#35506b')
+ if(mode===0){
+ const x=420,y=504
+ oval(x,y+20,365,272,'#020812');oval(x,y,365,274,'#57748f');oval(x,y,359,268,'#0b1c30')
+ for(let j=2;j>=0;j--){
+ let a=252+j*49,b=167+j*46
+ for(let z=0;z<100;z++){
+ let f=pi/2+z*pi/50,d=pi/100-.0025
+ g.beginPath();g.ellipse(x,y,a,b,0,f-d,f+d);g.ellipse(x,y,a-41,b-38,0,f+d,f-d,true);g.closePath()
+ g.fillStyle=['#286295','#22527e','#1c4268'][j];g.fill()
+ }
+ for(let k=4;k<39;k+=5){g.beginPath();g.ellipse(x,y,a-k,b-k,0,0,2*pi);g.strokeStyle='#05193266';g.lineWidth=2;g.stroke()}
+ }
+ const span=pi/100-.0025
+ g.beginPath();g.ellipse(x,y,350,259,0,angle-span,angle+span)
+ g.ellipse(x,y,211,129,0,angle+span,angle-span,true);g.closePath()
+ g.lineWidth=2;g.strokeStyle='#fcd576ba';g.stroke()
+ oval(x,y,206,125,'#c4def4');oval(x,y,203,122,'#166249')
+ g.save();g.clip()
+ for(let k=-5;k<=5;k++)box(x+40*k-20,y-125,40,250,k%2?'#247957':'#31865d')
+ g.restore()
+ g.strokeStyle='#def8d5';g.lineWidth=2;g.beginPath();g.ellipse(x,y,191,111,0,0,2*pi);g.stroke()
+ box(x-21,y-49,42,98,'#d6bc87',2)
+ for(let s of [-1,1]){line(x-19,y+s*36,x+19,y+s*36,white);line(x-12,y+43*s,x+12,y+43*s,white)}
+ for(let dx of [-1,1])for(let dy of [-1,1]){
+ let X=x+dx*303,Y=y+dy*176
+ glow(X,Y,76,'#a7ddff99');g.save();g.translate(X,Y);g.rotate(-dx*dy*.68)
+ box(-37,-11,74,22,'#b4daff',5)
+ for(let k=-3;k<=3;k++)for(let m of [-5,5])oval(k*10,m,4,4,'white')
+ g.restore()}
+ let u=211+49*l+(r+.5)*41/rows,v=129+46*l+(r+.5)*38/rows
+ pin(x+u*Math.cos(angle),y+v*Math.sin(angle),Math.sin(angle)>0)
+ txt('N',420,206,23,muted);txt('S',420,825,23,muted);txt('W',30,512,22,muted);txt('E',810,512,22,muted)
+ txt('Bay '+bay+'   ·   '+['South','Southwest','West','Northwest','North','Northeast','East','Southeast'][Math.round((bay-1)*8/100)%8]+' stand',420,895,34)
+ txt('Tap “Your row” to see nearby seats',420,941,26,muted,'center',400)
+ }else{
+ let full=mode===2, count=full?rows:5,first=full?0:Math.min(rows-count,Math.max(0,r-2)),step=full?548/rows:107
+ box(0,187,840,70,'#135641')
+ for(let k=0;k<11;k++)box(80*k,187,40,70,'#19674b')
+ txt('↑   TOWARDS THE PITCH',420,231,25)
+ line(0,257,840,257,'#afdbbd',4)
+ for(let a=0;a<count;a++){
+ let j=a+first,Y=full?289+a*step:339+a*step,sz=full?Math.min(30,step*1.1):Math.min(55,675/w)
+ if(j===r)box(10,Y-step*.45,820,step*.9,'#ffcc551a',10)
+ let label=address(base+j*w)[1]
+ for(let x of [46,794])txt(label,x,Y+9,full?20:25,j===r?gold:muted)
+ for(let k=0;k<w;k++){
+ let id=base+j*w+k,X=420+(k-(w-1)/2)*680/w,me=id===n,filled=taken.has(id)
+ g.save();g.translate(X,Y);g.scale(sz/60,sz/60)
+ if(me){glow(0,0,65,'#ffbf4c99');box(-33,-36,66,74,white,15)}
+ box(-28,-30,56,64,ink,10);box(-25,-28,50,48,me?gold:filled?blue:'#355776',9)
+ box(-22,-24,44,42,shade(-24,42,me?'#ffdf85':filled?'#89ceff':'#42688d',me?'#f5a827':filled?'#3992d7':'#1d3b5b'),7)
+ box(-25,15,50,12,me?gold:filled?blue:'#486e91',5)
+ if(!full)txt(String(k+1),0,5,25,filled||me?ink:white)
+ g.restore()
+ }
+ }
+ if(!full){let X=420+(+seat-1-(w-1)/2)*680/w,Y=339+(r-first)*step
+ txt('YOU',X,Y+50,20,gold)}
+ line(40,848,800,848,'#35506b')
+ for(let [x,b,s] of [[66,gold,'You'],[292,blue,'Taken'],[564,'#486e91','Available']]){box(x,897,26,26,b,7);txt(s,x+41,920,27,white,'left')}
+ }
+}
 function printTicket(h,n,photo){
-
- const cv=el('ticket'),g=cv.getContext('2d'),colour=n<=1000?'#ffcd62':'#a7ddff',v=address(n)
- g.fillStyle='#102138';g.fillRect(0,0,1080,1440)
- const type=(s,x,y,z,col='#fff')=>{g.fillStyle=col;g.textAlign='center';g.font='bold '+z+'px Arial';g.fillText(s,x,y,980)}
- type('FOOTY FORGE   /   STADIUM',540,106,52,colour)
- g.drawImage(chair,0,154,1080,792)
- type(v[2],540,275,38,'#412a08');g.fillStyle='#071326';g.beginPath();g.arc(540,523,113,0,Math.PI*2);g.fill()
- if(photo){
-  g.save();g.beginPath();g.arc(540,523,106,0,Math.PI*2);g.clip();g.drawImage(photo,433,416,214,214);g.restore()
- }else type(h.slice(0,2).toUpperCase(),540,550,82,colour)
- g.fillStyle='#081528';g.fillRect(0,846,1080,245)
- type('@'+h,540,940,68)
- type((n<=1000?'GOLD MEMBER':'STADIUM MEMBER')+'   /   '+String(n).padStart(6,'0'),540,1033,43,colour)
- g.fillStyle=colour;g.fillRect(0,1091,1080,257)
- v.forEach((value,i)=>{type(['BAY','ROW','SEAT'][i],180+360*i,1171,37,'#152538');type(value,180+360*i,1296,108,'#091728')})
- type('FOOTYFORGE.COM.AU    /    VIRTUAL TICKET',540,1407,34)
+ const v=address(n),gold=n<=1000,ink='#061326',pale=gold?'#ffe29a':'#c7edff',white='#fffaf0'
+ const cv=el('ticket'),chairCanvas=el('closeup')
+ let g=chairCanvas.getContext('2d')
+ function text(t,x,y,size,colour=white,align='center',max=946){
+ g.fillStyle=colour;g.textAlign=align;g.font='900 '+size+'px "Arial Black",Arial,sans-serif';g.fillText(t,x,y,max)}
+ function disc(x,y,r,b){g.fillStyle=b;g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fill()}
+ function rect(x,y,w,h,b,r=0){g.fillStyle=b;g.beginPath();g.roundRect(x,y,w,h,r);g.fill()}
+ function metal(){let k=g.createLinearGradient(0,0,1080,350)
+ ;(gold?['#ad6b15','#ffe29a','#fff3bd','#e6a736','#ffe7a1','#b97919']:['#4583b9','#ccf3ff','#fff','#76bdf5','#d5faff','#578fbd']).forEach((c,i)=>k.addColorStop(i/5,c));return k}
+ function face(x,y,r){
+ disc(x,y,r+14,ink);disc(x,y,r+9,metal());disc(x,y,r,ink)
+ if(photo){g.save();disc(x,y,r-4,ink);g.clip();g.drawImage(photo,x-r,y-r,r*2,r*2);g.restore()}
+ else text(h.slice(0,2).toUpperCase(),x,y+r*.32,r*.94,pale)
+ }
+ g.drawImage(chair,0,0,1080,792)
+ // Frame the centre chair so printed numbers on the neighbouring chairs are excluded
+ text(v[2],540,124,56,'#482806');face(540,354,116)
+ text('ROW  '+v[1],540,555,29,'#472904')
+ g=cv.getContext('2d')
+ g.clearRect(0,0,1080,1620)
+ rect(0,0,1080,1620,metal(),58);rect(13,13,1054,1594,ink,48)
+ g.save();g.beginPath();g.roundRect(26,26,1028,1568,40);g.clip()
+ g.drawImage(el('ground'),0,57,810,628,26,26,1028,797)
+ const fog=g.createLinearGradient(0,26,0,820)
+ ;[[0,'#020c1afc'],[.28,'#031125a8'],[.53,'#05132827'],[.78,'#04132cc4'],[1,ink]].forEach(([k,c])=>fog.addColorStop(k,c))
+ rect(26,26,1028,800,fog)
+ for(let i=0;i<86;i++){let x=42+(i*311%990),y=145+(i*i*29%599);disc(x,y,i%4+1,i%2?'#ffe09b99':'#fff9')}
+ text('FOOTY FORGE',70,113,52,white,'left')
+ text('S T A D I U M',1009,108,33,pale,'right')
+ rect(70,147,940,2,metal())
+ text(gold?'GOLD MEMBER':'STADIUM MEMBER',540,277,gold?110:84,metal())
+ text(gold?'F I R S T   1 , 0 0 0':'V I R T U A L   P A S S',540,341,34)
+ face(540,691,132)
+ text('@'+h,540,944,70)
+ text('MEMBER   №  '+String(n).padStart(6,'0'),540,1026,37,pale)
+ for(let x=55;x<1030;x+=31)rect(x,1098,15,3,'#8c98a4')
+ rect(44,1151,992,255,metal(),24)
+ v.forEach((value,i)=>{let x=210+i*330;text(['B A Y','R O W','S E A T'][i],x,1221,34,ink);text(value,x,1354,112,ink);if(i<2)rect(x+164,1190,3,177,'#06204055')})
+ text('FOOTYFORGE.COM.AU',74,1519,33,pale,'left')
+ text('VIRTUAL TICKET',1004,1519,32,white,'right')
+ g.restore()
+ for(let x of [0,1080]){disc(x,1099,38,metal());g.save();g.globalCompositeOperation='destination-out';disc(x,1099,30,ink);g.restore()}
  ticket=n;el('pass').hidden=false
+ const taken=new Set(Object.values(data.entries))
+ el('member').textContent='@'+h
+ el('place').textContent='Bay '+v[0]+' · Row '+v[1]+' · Seat '+v[2]
+ chairCanvas.setAttribute('aria-label','Seat '+v[2]+' for @'+h)
+ cv.setAttribute('aria-label','Virtual ticket for @'+h+' in '+el('place').textContent)
+ const tabs=[...document.querySelectorAll('#views button')]
+ function show(m){
+ tabs.forEach((b,j)=>b.setAttribute('aria-pressed',String(m===j)))
+ el('pulse').hidden=m!==0
+ drawMap(el('map'),n,taken,[0,2,1][m])
+ el('map').setAttribute('aria-label',tabs[m].textContent+' view of '+el('place').textContent)
+ }
+ tabs.forEach((b,j)=>b.onclick=()=>show(j));show(0)
 }
 const chair=new Image();chair.src='./chair.jpg'
 el('form').onsubmit=async e=>{
@@ -129,8 +279,8 @@ el('form').onsubmit=async e=>{
  if(!n){el('msg').textContent='No seat listed yet. If you’ve followed and commented SEAT, check back after the next batch.';return}
  let [b,r,s]=address(n)
  el('msg').textContent='Bay '+b+' · Row '+r+' · Seat '+s
- await chair.decode();printTicket(h,n,await memberPhoto(h,n,data.salt))
- el('pass').scrollIntoView({behavior:'smooth',block:'nearest'})
+ await Promise.all([chair.decode(),el("ground").decode()]);printTicket(h,n,await memberPhoto(h,n,data.salt))
+ el('pass').scrollIntoView({behavior:window.matchMedia?.('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'})
  }catch{el('msg').textContent='Unable to check right now. Please try again later.'}
  finally{el('go').disabled=false}
 }
