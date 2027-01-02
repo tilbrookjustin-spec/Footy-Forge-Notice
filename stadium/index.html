@@ -87,6 +87,10 @@ h3{font-size:22px;margin:24px 0 12px}
 </main>
 <script>
 const el=id=>document.getElementById(id)
+// Keep membership numbers stable. Swap physical seats so future bookings remain unique.
+function seatForMember(n){
+ return n===65 ? 578 : n===578 ? 65 : n
+}
 function address(n){
  let i=(n-1)%1000,bay=Math.ceil(n/1000)
  let [off,w,start]=i<240?[0,12,0]:i<560?[240,16,20]:[560,20,40]
@@ -210,7 +214,7 @@ function drawMap(c,n,taken,mode){
  }
 }
 function printTicket(h,n,photo){
- const v=address(n),gold=n<=1000,ink='#061326',pale=gold?'#ffe29a':'#c7edff',white='#fffaf0'
+ const physicalSeat=seatForMember(n),v=address(physicalSeat),gold=n<=1000,ink='#061326',pale=gold?'#ffe29a':'#c7edff',white='#fffaf0'
  const cv=el('ticket'),chairCanvas=el('closeup')
  let g=chairCanvas.getContext('2d')
  function text(t,x,y,size,colour=white,align='center',max=946){
@@ -253,7 +257,7 @@ function printTicket(h,n,photo){
  g.restore()
  for(let x of [0,1080]){disc(x,1099,38,metal());g.save();g.globalCompositeOperation='destination-out';disc(x,1099,30,ink);g.restore()}
  ticket=n;el('pass').hidden=false
- const taken=new Set(Object.values(data.entries))
+ const taken=new Set(Object.values(data.entries).map(seatForMember))
  el('member').textContent='@'+h
  el('place').textContent='Bay '+v[0]+' · Row '+v[1]+' · Seat '+v[2]
  chairCanvas.setAttribute('aria-label','Seat '+v[2]+' for @'+h)
@@ -262,7 +266,7 @@ function printTicket(h,n,photo){
  function show(m){
  tabs.forEach((b,j)=>b.setAttribute('aria-pressed',String(m===j)))
  el('pulse').hidden=m!==0
- drawMap(el('map'),n,taken,[0,2,1][m])
+ drawMap(el('map'),physicalSeat,taken,[0,2,1][m])
  el('map').setAttribute('aria-label',tabs[m].textContent+' view of '+el('place').textContent)
  }
  tabs.forEach((b,j)=>b.onclick=()=>show(j));show(0)
@@ -277,7 +281,7 @@ el('form').onsubmit=async e=>{
  await refresh()
  const n=data.entries[await code(h,data.salt)]
  if(!n){el('msg').textContent='No seat listed yet. If you’ve followed and commented SEAT, check back after the next batch.';return}
- let [b,r,s]=address(n)
+ let [b,r,s]=address(seatForMember(n))
  el('msg').textContent='Bay '+b+' · Row '+r+' · Seat '+s
  await Promise.all([chair.decode(),el("ground").decode()]);printTicket(h,n,await memberPhoto(h,n,data.salt))
  el('pass').scrollIntoView({behavior:window.matchMedia?.('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'})
