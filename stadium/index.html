@@ -53,37 +53,158 @@ h3{font-size:22px;margin:24px 0 12px}
 #ticket{filter:drop-shadow(0 12px 22px #0007)}
 #download{position:relative}
 @media(max-width:700px){.layout{display:block}#pass{max-width:440px}.stub h3{margin:24px 0 12px}}
+body{background:radial-gradient(ellipse at top,#122237 0,transparent 650px),#060d17}
+header,main{max-width:1050px}header{border-bottom:1px solid #ffffff18}header img{border-radius:9px}
+.mast,.bar,.bar>div,.numbers,#steps{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.mast{margin:26px 0 22px;align-items:end}h1{margin:5px 0 0;font-weight:850}
+h1 span,.numbers b,.link,#jump{color:#ffd26c}.numbers{color:#c2ccda;font-size:14px;align-items:baseline}.numbers b{font-size:28px}
+#stage{position:relative;overflow:hidden;border-radius:20px;border:1px solid #39516d;background:#0c192a;scroll-margin:10px}
+#scene{height:clamp(340px,49vw,490px);touch-action:none;cursor:grab;border-radius:0}#scene:active{cursor:grabbing}
+#badge,#tools,#label{position:absolute;top:14px;left:14px}
+#label,#badge{pointer-events:none;padding:7px 12px;border-radius:8px;background:#050d1fdb;border:1px solid #ffffff36;font-weight:700;font-size:12px}
+#badge{font-size:10px;letter-spacing:.13em;color:#ffe399}
+#tools{left:auto;right:12px;display:grid;gap:5px}
+#label{top:auto;bottom:12px;left:50%;transform:translateX(-50%);white-space:nowrap}
+#label:empty{display:none}
+#tools button,.bar button,#steps button{background:#102139e8;color:white;border:1px solid #ffffff24;padding:9px 14px;font-size:14px}
+#tools button{font-size:21px;padding:0;width:38px;height:38px}
+.bar{margin:12px 0 20px;color:#a5b8ce;font-size:13px}
+.bar button[aria-pressed=true],#steps button.on{background:#ffcf65;color:#0a1422}
+.searches{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.searches section,.progress{background:#101e30;border-radius:18px;border:1px solid #25374e;padding:20px;min-width:0}
+label{margin:0 0 10px;font-size:19px;letter-spacing:-.03em}
+input{width:0}form button{padding-inline:18px}
+#result,#msg,.link,#jump,#reward{font-size:14px;margin-top:10px;overflow-wrap:anywhere}
+#result,#reward{color:#b2c8df}.link,#jump{background:none;padding:0;margin-right:12px;text-decoration:underline;text-underline-offset:4px}
+.progress{margin-top:14px}.progress h2{margin:8px 0;font-size:21px}
+.track{margin:16px 0;height:6px;border-radius:6px;background:#263c56;overflow:hidden}#fill{background:linear-gradient(90deg,#ae6b11,#ffdf90);height:100%}
+#steps{display:grid;grid-template-columns:repeat(4,1fr)}#steps button{padding:10px 5px;line-height:1.45}#steps button:disabled{opacity:1;color:#acbdd4;cursor:default}#steps b{display:block;font-size:17px}
+.foil{position:relative;overflow:hidden;border-radius:18px;isolation:isolate}
+.foil.gold:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 38%,#ffeab323 44%,#fff6d577 49%,#fff9d430 52%,transparent 60%);pointer-events:none;animation:glint 4.6s ease-in-out infinite;mix-blend-mode:screen}
+@keyframes glint{0%,20%{transform:translateX(-95%)}65%,100%{transform:translateX(95%)}}
+@media(prefers-reduced-motion:reduce){.foil.gold:after{animation:none;opacity:.23}}
+@media(max-width:740px){header,main{padding-inline:14px}.mast,.bar{align-items:start;flex-direction:column;gap:5px}.mast{margin:16px 0 10px}.numbers b{font-size:20px}.bar>div{width:100%;gap:5px}.bar button{flex:1;padding:10px 1px;font-size:13px}.bar span{font-size:12px;align-self:center}.searches{display:block}.searches section,.progress{padding:15px;margin-bottom:12px}#steps{grid-template-columns:1fr 1fr}#scene{height:clamp(285px,84vw,380px)}#tools button{width:34px;height:34px}#tools{right:7px;top:8px}#badge{top:8px;left:8px}#label{font-size:11px}.bar{margin-bottom:12px}form button{padding:12px}h1{font-size:36px}}
+header{padding-block:12px}header img{width:36px;height:36px}
+.mast{margin:20px 0 16px}h1{font-size:clamp(34px,4.5vw,48px)}
+#finder{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+#finder form{flex:1;min-width:260px}#finder label{margin:0;font-size:16px}
+#finder :is(.link,#jump,#msg){margin:0;font-size:15px}
+#msg:empty{display:none}#msg{font-weight:600}
+#jump,.back,nav a{font-weight:700}
+nav{display:flex;gap:24px;margin:12px 0;align-items:center}
+nav a,.back{display:inline-block;text-decoration:none;color:#dbe7f3;font-size:15px;padding:10px 0}
+nav a:hover,.back:hover{color:#ffd26c;text-decoration:underline}
+nav a:first-child{color:#ffd26c}
+#stage,#finder,#ticketArea,#friends,#goals,#join{scroll-margin-top:12px}
+#ticketArea h3{margin:0 0 10px}
+#pass{border-top:1px solid #35506c;padding-top:20px}
+#tools button{width:42px;height:42px;background:#0c1a2bec;border-color:#ffffff50}
+#badge{font-size:12px}#label{font-size:14px}
+#scene{height:clamp(340px,46vh,500px)}
+.bar button{min-height:44px}
+.bar span{font-size:14px}
+.searches{grid-template-columns:1fr 1.2fr}
+.progress{margin:0}
+#steps{gap:6px}#steps button{font-size:13px}
+.link,.back{display:inline-block;min-height:40px}
+.link[hidden],[hidden]{display:none!important}
+#reward{font-size:13px}
+#mate:disabled,#compare:disabled{opacity:.65}
+#result{margin-top:12px}
+#switcher button{min-height:44px}
+#jump{background:#ffcf65;text-decoration:none;color:#0b1a2f;border-radius:10px;padding:11px 13px}
+@media(max-width:820px){
+#finder{display:grid;grid-template-columns:1fr auto;gap:4px 10px}
+#finder label{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+#finder form{grid-column:1/-1;min-width:0}
+#finder #demo{grid-column:1/-1;text-align:left;min-height:34px}
+#finder #jump{font-size:14px;padding:10px}
+#finder #msg{font-size:14px;line-height:1.35}
+nav{margin:0 0 6px;gap:5px;justify-content:space-between}
+nav a{font-size:14px}
+.mast{flex-direction:row;align-items:center;margin:15px 0}
+.mast h1{font-size:clamp(25px,7.5vw,38px);margin:0}
+.mast .tag,.numbers span{display:none}
+.numbers{font-size:13px;gap:4px}.numbers b{font-size:19px}
+#scene{height:clamp(258px,min(82vw,40svh),390px)}
+.searches{display:block}.progress{margin-top:12px}
+#tools button{width:39px;height:39px}
+#badge{font-size:11px}
+#label{font-size:13px}
+.bar span{font-size:13px}
+#finder form button{padding-inline:18px}
+#stage{scroll-margin-top:6px}
+}
+@media(max-width:370px){header small{font-size:9px;max-width:90px;text-align:right}header a{font-size:13px;gap:6px}.mast{align-items:start;flex-direction:column}nav a{font-size:13px}#finder #msg{font-size:13px}}
+
+#finder{display:grid;grid-template-columns:auto minmax(245px,1fr) auto auto;gap:12px}
+#finder form{min-width:0}
+#finder #msg{max-width:250px}
+#finder #demo{padding-inline:10px}
+#steps{grid-template-columns:repeat(2,1fr)}
+#steps button{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:7px}
+#steps button b{color:#ffdb8b}#steps button.on b{color:inherit}
+@media(max-width:950px){
+#finder{grid-template-columns:1fr auto;gap:4px 8px}
+#finder label{position:absolute;clip-path:inset(100%);height:1px;width:1px;overflow:hidden}
+#finder form{grid-column:1/-1}#finder #demo{padding:0;text-align:left}#finder #msg{max-width:none}
+}
+@media(max-width:420px){#label{bottom:7px;padding:5px 9px}#tools{right:6px}#badge{font-size:10px}#steps button{line-height:1.25;gap:3px}}
+
+.intro{margin:-4px 0 14px;color:#dce9f7;font-size:16px}
+#stop{position:absolute;left:10px;bottom:10px;font-size:14px;background:#0b182c;color:white;border:1px solid #ffce69;padding:9px}
+#finder #demo{color:#ffda83}#finder #jump{color:#0b1929}
+#routes{display:flex;justify-content:center;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+#routes a{display:block;color:#ffd470;background:#132741;padding:10px 16px;border-radius:12px;font-size:14px;text-decoration:none;font-weight:700}
+#routes a:last-child{background:#ffcf65;color:#061425}
+@media(max-width:740px){.intro{font-size:15px;line-height:1.35;margin:0 0 12px}.mast{margin:12px 0 6px}#routes a{padding:10px 11px}#routes{gap:6px}#finder #demo{min-height:38px}}
+#routes[hidden]{display:none!important}
 </style>
 </head>
 <body>
 <header><a href="/"><img src="/footy-forge-icon-192.png" width="40" height="40" alt="">FOOTY FORGE</a><small>VIRTUAL STADIUM</small></header>
 <main>
-<div class="grid">
-<div class="arena"><img id="ground" src="./ground.jpg" alt="Floodlit Footy Forge cricket ground with three tiers of seating">
-<div class="fig"><b id="count">…</b><span>of 100,000 seats filled</span></div><meter id="capacity" min="0" max="100000" value="0" aria-label="Seats filled"></meter></div>
-<section><div class="tag">THE FIRST 100,000</div><h1>Find your seat</h1>
-<p>Already commented? Enter your Instagram handle to find your seat.</p>
-<label for="handle">Instagram handle</label>
-<form id="form"><input id="handle" placeholder="@yourhandle" maxlength="31" autocapitalize="off" autocomplete="off" spellcheck="false" required><button id="go">Find seat</button></form>
-<p id="msg" role="status"></p>
-</section></div>
+<div class="mast"><div><div class="tag">VIRTUAL STADIUM</div><h1>Take your seat<span>.</span></h1></div>
+<div class="numbers"><b id="count">…</b> / 100,000 <span>seats filled</span></div></div>
+
+<p class="intro">Tour the ground, pinpoint your seat and save your ticket.</p>
+<section id="finder"><label for="handle">Instagram handle</label>
+<form id="form"><input id="handle" placeholder="@yourhandle" enterkeyhint="search" maxlength="31" autocapitalize="off" autocomplete="off" spellcheck="false" required><button id="go">Find seat</button></form>
+<div id="msg" role="status"></div><button class="link" id="demo">Take a stadium tour ↗</button> <a id="jump" hidden href="#ticketArea">View gold ticket ↓</a>
+</section>
+
+<nav aria-label="Stadium shortcuts"><a href="#stage">Stadium</a><a href="#friends">Find a mate</a><a href="#goals">Unlocks</a><a href="#join">How to join</a></nav>
+<div id="stage">
+<canvas tabindex="0" id="scene" aria-label="Interactive stadium. Use arrow keys to rotate or tilt, plus and minus to zoom."></canvas>
+<div id="badge">AERIAL VIEW</div>
+<div id="tools"><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button><button id="reset" aria-label="Reset camera">↺</button></div>
+<button id="stop" hidden>End show</button><div id="label" aria-live="polite"></div>
+</div>
+<div class="bar"><div><button id="wide">Aerial view</button><button id="eye">Seat view</button><button id="replay">↻ Tour</button></div><span>Drag to look around · Use + or − to zoom</span></div>
+<div id="routes" hidden><a href="#pass">Exact seat map</a><a href="#ticketArea">View ticket</a></div><div class="searches"><section id="friends"><label for="mate">Find a mate</label><form id="pair"><input id="mate" maxlength="31" placeholder="@theirhandle" autocapitalize="off" autocomplete="off" spellcheck="false" required><button id="compare">Compare</button></form>
+<div id="result" role="status">Find your seat first to compare locations.</div>
+<div id="switcher" hidden><button class="link" id="both">Both pins</button><button class="link" id="mine">Your view</button><button class="link" id="theirs">Mate’s view</button></div></section>
+<img hidden id="ground" src="./ground.jpg" alt="">
+<section class="progress" id="goals"><div class="tag">CROWD MILESTONES</div><h2 id="goal">Next unlock</h2><div class="track"><div id="fill"></div></div>
+<div id="steps"></div><div id="reward" role="status"></div></section>
+</div>
 <div id="pass" hidden>
 <div class="tag" id="member"></div><h2 id="place"></h2>
 <div class="layout">
 <div>
 <div id="views"><button>Ground</button><button>Your tier</button><button>Your row</button></div>
 <div id="locator"><canvas id="map" width="840" height="970"></canvas><span id="pulse" aria-hidden="true"></span></div>
-<h3>Your seat</h3>
+<a class="back" href="#stage">↑ Back to stadium</a><h3>Your seat</h3>
 <canvas id="closeup" width="1080" height="792"></canvas>
 </div>
-<div class="stub"><h3>Your member ticket</h3><canvas width="1080" height="1620" id="ticket"></canvas><button id="download">Save or share ticket</button></div>
+<div class="stub" id="ticketArea"><h3>Your member ticket</h3><div class="foil"><canvas width="1080" height="1620" id="ticket"></canvas></div><button id="download">Save or share ticket</button><a class="back" href="#pass">View seat map ↑</a></div>
 </div></div>
-<section class="panel"><h2>How to get in</h2>
+<section class="panel" id="join"><h2>How to get in</h2>
 <p>Comment <strong>SEAT</strong> on a stadium reel from <a href="https://www.instagram.com/footyforgegame/" rel="noopener">@footyforgegame</a> on Instagram. Following and liking are optional.</p>
 <p>We add seats in batches, so yours may take a little while to appear. One free virtual seat per account. The first 1,000 members get gold tickets.</p></section>
 <details><summary>How does the register work?</summary><p>Seats are assigned in the order we process comments. Entering a handle here only checks the register. It cannot reserve a seat. This is a virtual supporter ticket with no cash value or admission to a physical event. This project is run by Footy Forge independently of Instagram.</p></details>
 <details><summary>Privacy, handle changes and removal</summary><p>By entering, you agree that anyone who knows your Instagram handle can look up your virtual ticket. Footy Forge keeps a private record of handles, Instagram account and comment IDs, reel IDs and seat assignments. Tickets show initials unless you’ve supplied a photo for public display. Anyone who knows your handle can view and save your ticket, including its photo. Searches run on your device. The public register contains coded lookup values and seat numbers, never a list of names. Someone could test guesses against those codes. Earlier versions may remain in website history.</p><p>To correct or remove a listing, message <a href="https://www.instagram.com/footyforgegame/">@footyforgegame</a> from your account or <a href="/support/">contact support</a>. Never send a password.</p></details>
-<footer><a href="/">Home</a><a href="/privacy/">Privacy</a><a href="/support/">Support</a><a href="https://apps.apple.com/au/app/footy-forge/id6852977324">App Store</a></footer>
+<a href="#finder" class="back">↑ Back to seat search</a><footer><a href="/">Home</a><a href="/privacy/">Privacy</a><a href="/support/">Support</a><a href="https://apps.apple.com/au/app/footy-forge/id6852977324">App Store</a></footer>
 </main>
 <script>
 const el=id=>document.getElementById(id)
@@ -110,7 +231,7 @@ async function refresh(){
  const a=await r.json()
  if(a.version!==1||!a.salt||!a.entries)throw Error()
  el('count').textContent=Object.keys(a.entries).length.toLocaleString('en-AU')
- el('capacity').value=Object.keys(a.entries).length
+ filled=Object.values(a.entries).filter((_,i,list)=>i%Math.ceil(list.length/4500)===0).map(pos); milestones(Object.keys(a.entries).length);refreshView()
  data=a
 }
 async function photoKey(handle,salt,n){
@@ -274,7 +395,7 @@ function printTicket(h,n,photo){
 const chair=new Image();chair.src='./chair.jpg'
 el('form').onsubmit=async e=>{
  e.preventDefault();let h=el('handle').value.trim().replace(/^@/,'').toLowerCase()
- el('pass').hidden=true;el('go').disabled=true
+ query++;me=null;el('routes').hidden=true;el('demo').hidden=false;clearMate();camera(null);el('jump').hidden=true;el('pass').hidden=true;el('go').disabled=true
  try{
  if(!/^(?!\.)(?!.*\.\.)(?!.*\.$)[a-z0-9._]{1,30}$/.test(h)){el('msg').textContent='Check your Instagram handle and try again.';return}
  el('msg').textContent='Checking the register…'
@@ -284,7 +405,7 @@ el('form').onsubmit=async e=>{
  let [b,r,s]=address(seatForMember(n))
  el('msg').textContent='Bay '+b+' · Row '+r+' · Seat '+s
  await Promise.all([chair.decode(),el("ground").decode()]);printTicket(h,n,await memberPhoto(h,n,data.salt))
- el('pass').scrollIntoView({behavior:window.matchMedia?.('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'})
+ me=n;el('routes').hidden=false;el('jump').textContent=n<=1000?'View gold ticket ↓':'View ticket ↓';el('handle').blur();el('demo').hidden=true;clearMate();el('jump').hidden=false;document.querySelector('.foil').classList.toggle('gold',n<=1000);watch(n,true)
  }catch{el('msg').textContent='Unable to check right now. Please try again later.'}
  finally{el('go').disabled=false}
 }
@@ -293,5 +414,291 @@ el('download').onclick=()=>el('ticket').toBlob(async blob=>{
  if(navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file]});return}catch(e){if(e.name==='AbortError')return}}
  let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
 })
+const preview=false;
+const C=el('scene'),g=C.getContext('2d'),tau=2*Math.PI,rm=matchMedia('(prefers-reduced-motion: reduce)')
+let finale=false,goldStart=null,touring=false,oldNight=false;let me,friend,focusSeat,angle=0,tilt=.78,zoom=1,travel=0,turn=0,sky=0,night=false,anim=0,fx=0,score=false,filled=[],pending=false
+const tiers=[[83,2,20,12,0],[98,14,20,16,240],[113,27,22,20,560]]
+function pos(n){
+ let i=(seatForMember(n)-1)%1000,t=i<240?0:i<560?1:2,[r,y,l,w,start]=tiers[t],row=Math.floor((i-start)/w),col=(i-start)%w
+ return {a:(-Math.floor((seatForMember(n)-1)/1000)+((col+.5)/w-.5)*.86)*tau/100,r:r+row*.7,y:y+row*.46+1.25,row:row+20*t,col}
+}
+function refreshView(){
+ if(pending)return
+ pending=true;requestAnimationFrame(()=>{pending=false;paint()})
+}
+function paint(){
+ const show=goldStart!==null,tm=show?(rm.matches?3.8:(performance.now()-goldStart)/1000):0
+ const wave=(b)=>show&&tm>.15+2.6*(b/tau)
+ 
+ let W=C.clientWidth,H=C.clientHeight,dpr=Math.min(Math.max(devicePixelRatio,1.5),W<550?3:2)
+ if(C.width!==Math.round(W*dpr)||C.height!==Math.round(H*dpr)){C.width=W*dpr;C.height=H*dpr}
+ g.setTransform(dpr,0,0,dpr,0,0)
+ const cos=Math.cos,sin=Math.sin,cam=focusSeat?pos(focusSeat):{a:0,r:85,y:4},k=travel
+ let a=angle+(cam.a-angle)*k,alt=tilt,z=315*cos(alt)*(1-k)**3+cam.r*(1-(1-k)**3),h=315*sin(alt)*(1-k)+cam.y*k,down=Math.atan2(h-13*(1-k),z)+(sky-.085)*k,yaw=turn*k
+ const f=zoom*((1-k)*Math.min(W*.804,H*(1.1-.28*Math.max(0,tilt-.86)))+k*Math.min(W*.72,H*1.22)),cx=W/2,cy=H*(.48+.015*k)
+ function project(x,y,b){
+ let hor=x*cos(a)-b*sin(a),dep=z-x*sin(a)-b*cos(a),side=(hor-k*cam.r*.1*sin(a)*cos(a))*cos(yaw)-dep*sin(yaw),front=dep*cos(yaw)+(hor-k*cam.r*.1*sin(a)*cos(a))*sin(yaw),D=front*cos(down)+(h-y)*sin(down)
+ let sy=(h-y)*cos(down)-front*sin(down)
+ return [cx+side*f/Math.max(D,1),cy+sy*f/Math.max(1,D),D,side,sy]
+ }
+ const point=(r,y,b)=>project(r*sin(b)*1.1,y,r*cos(b))
+ function path(ps,color,line=0){
+ if(ps.every(p=>p[2]<1))return
+ if(ps.some(p=>p[2]<1)){
+ let clipped=[],last=ps[ps.length-1]
+ for(let p of ps){
+ if((last[2]<1)!==(p[2]<1)){
+ let w=(1-last[2])/(p[2]-last[2])
+ clipped.push([cx+f*(last[3]+w*(p[3]-last[3])),cy+f*(last[4]+w*(p[4]-last[4]))])
+ }
+ if(p[2]>=1)clipped.push(p)
+ last=p
+ }
+ ps=clipped
+ }
+ if(!ps.length||ps.every(p=>p[0]<-8)||ps.every(p=>p[0]>W+8)||ps.every(p=>p[1]<-8)||ps.every(p=>p[1]>H+8))return
+ g.beginPath();for(let p of ps)g.lineTo(p[0],p[1])
+ if(line){g.strokeStyle=color;g.lineWidth=line;g.stroke()}else{g.fillStyle=color;g.fill()}
+ }
+ function ring(r,y,c,l=0,start=0,end=tau,N=120){
+ let ps=[];for(let j=0;j<=N;j++)ps.push(point(r,y,start+(end-start)*j/N));path(ps,c,l)
+ }
+ function glow(x,y,r,c){let grad=g.createRadialGradient(x,y,0,x,y,r);grad.addColorStop(0,c);grad.addColorStop(1,'transparent');g.fillStyle=grad;g.fillRect(x-r,y-r,2*r,2*r)}
+ let horizon=Math.max(0,cy-Math.tan(down)*f)
+ let grad=g.createLinearGradient(0,0,0,Math.max(H*.45,horizon))
+ ;(night?['#020722','#142851','#3b4b71']:['#163d79','#538dc1','#ffbf87']).forEach((v,i)=>grad.addColorStop(i*.5,v))
+ g.fillStyle=grad;g.fillRect(0,0,W,H)
+ if(night)for(let i=0;i<170;i++){g.fillStyle='#fff8';g.fillRect((i*713.2+sin(i*173.1)*123+W)%W,(i*317.5+sin(i*884)*74+H)%H,1,1)}
+ if(!night)glow(W*.22,horizon-30,H*.45,'#ffca7dbb')
+ if(horizon>40)for(let i=-30;i<W/20+30;i++){let x=i*20-turn*270,top=horizon-H*(.042+.108*(sin(i*872)**6));g.fillStyle=night?'#132844':'#364e68';g.fillRect(x,top,21,H+50)
+ for(let j=3;j<=14;j+=5)for(let y=top+4;y<horizon;y+=6){g.fillStyle=sin(y*i+j)>.4?'#ffc87888':'#162a4533';g.fillRect(x+j,y,2,2)}}
+ let grass=night?'#11634e':'#208960'
+ if(k<.98){
+ g.save();g.globalAlpha=1-Math.max(0,(k-.63)/.35)
+ g.fillStyle='#0a182a';g.fillRect(0,0,W,H)
+ glow(cx,cy,Math.max(W,H)*.65,'#265079')
+ for(let j=0;j<32;j++){g.strokeStyle='#669dc312';g.lineWidth=1;g.beginPath();g.moveTo(j*46-H*.3,0);g.lineTo(j*46,H);g.stroke();g.beginPath();g.moveTo(0,j*30);g.lineTo(W,j*30);g.stroke()}
+ }
+ if(k<.98)g.restore()
+ if(k<.5){g.save();g.translate(cx,cy+9);g.scale(1,.76);glow(0,0,f*.6,'#000a');g.restore()}
+ ring(129,0,'#061425');ring(84,0,'#133247');let turf=g.createRadialGradient(cx,cy,0,cx,cy,f*.56)
+ turf.addColorStop(0,night?'#218967':'#36a366');turf.addColorStop(.68,night?'#106049':'#1a7c50');turf.addColorStop(1,night?'#064539':'#125538')
+ ring(79,0,turf)
+ for(let i=0;i<20;i+=2){
+ // Stripe edges follow the boundary
+ let strip=[];for(let j=0;j<=12;j++){let b=(i+j/12)*.1-1;strip.push(project(86.8*Math.sqrt(Math.max(0,1-b*b)),.04,b*79))}
+ for(let j=12;j>=0;j--){let b=(i+j/12)*.1-1;strip.push(project(-86.8*Math.sqrt(Math.max(0,1-b*b)),.04,b*79))}
+ path(strip,'#bdff9d16')
+ }
+ ring(77,0,'#0c3a3366',2);ring(75,.1,'#f6f8cc',1.3);g.setLineDash([4,4]);ring(33,.1,'#e4f6cbad',1);g.setLineDash([])
+ path([[-3,-12],[3,-12],[3,12],[-3,12]].map(([x,b])=>project(x,.12,b)),'#e3bf7e')
+ for(let s of [-1,1]){
+ for(let j of [9,10.2])path([project(-2,.2,j*s),project(2,.2,j*s)],'#fff',1)
+ for(let j of [-.19,0,.19])path([project(j,.1,10*s),project(j,1,10*s)],'#fff3cc',1.2)
+ }
+ const sections=[]
+ for(let i=0;i<100;i++){let b=i*tau/100;sections.push([b,cos(b-a)])}
+ sections.sort((u,v)=>u[1]-v[1])
+ // Draw the stepped bowl from far to near.
+ for(let [b,c] of sections){
+ let u=b-.03145,v=b+.03145
+
+ function band(r,y,R,Y,color){
+ path([point(r,y,u),point(r,y,v),point(R,Y,v),point(R,Y,u)],color)
+ }
+ band(79,0,83,2,'#08172d')
+ band(83,2,128,37,'#122a42')
+ band(80,1,80,1.7,wave(b)?'#ffce5a':Math.round(b*100/tau)%4?'#72c9e8':'#ffbd4b')
+ for(let [r,y,l,w,start] of tiers){
+
+ let R=r+l*.7,Y=y+l*.46
+ band(r,y-2.5,r,y,'#091326')
+ band(r,y-.8,r,y-.2,wave(b)?'#ffe19a':start===240?'#ffd36c':'#6198be')
+ band(r,y,R,Y,'#47617e')
+ band(r,y-.16,r,y,'#b0cde3')
+ for(let j=0;j<l;j+=k>.85?1:2){
+ let rr=r+j*.7,yy=y+j*.46
+ let p=point(rr,yy,u+.004),q=point(rr,yy,v-.004),L=Math.max(.6,f*.6/Math.max(1,p[2]))
+ if(p[2]<1||q[2]<1||Math.min(p[0],q[0])>W+10||Math.max(p[0],q[0])< -10)continue
+ path([p,q],j%4?'#153455':'#1b4065',L*(k>.85?1:1.7))
+ if(k>.85&&L<6){g.setLineDash([L*.64,L*.31]);path([p,q],'#77add789',L*.46);g.setLineDash([])}
+ }
+ }
+ band(128,37,129,42,'#071427')
+ let light=Math.round(52+18*cos(b+.75))
+ band(129,42,117,44,'rgb('+light+','+(light+32)+','+(light+60)+')')
+ band(128.6,42.08,128,42.17,'#98bfd5')
+ band(118.3,43.79,117.6,43.9,'#9bb6ca')
+ if(wave(b)){
+ band(129,42,117,44,finale?['#32b4fd','#eb6796','#ffc95a'][Math.floor((b+tm)*4)%3]:'#d69836')
+ band(126,42.5,120,43.5,'#ffdc79')
+ band(124,42.85,122,43.18,'#fff5c8')
+ let [gx,gy]=point(117,44,b)
+ glow(gx,gy,19,'#ffbd4626')
+ }
+ band(117,44,117,43,wave(b)?'#fff8bc':night?'#edfbff':'#a4c7d9')
+ path([point(117,44,u),point(129,42,u)],'#a6c0d999',.85)
+ if(z*(cos(a)*cos(b)+sin(a)*sin(b)/1.1)>129){
+ 
+ band(129,0,129,42,'#122d47');for(let q of [10,22,34,41])band(129,q,129,q+1.7,q===22?'#e6ab4c':'#5387ab')
+ path([point(129,0,u),point(129,42,u)],'#62778e',1.45)
+ }
+ }
+ for(let p of filled){
+ let [x,y,d]=point(p.r,p.y,p.a)
+ if(d>16&&d<900&&!(k>.8&&cos(p.a-a)>.72)&&y>0&&y<H&&x>0&&x<W&&!(k>.85&&cos(p.a-a)>.6&&p.r>cam.r)) {g.fillStyle='#ffcd60';g.fillRect(x,y,Math.min(4,f*.5/d),Math.min(5,f*.7/d))}
+ }
+ for(let j=0;j<8;j++){
+ let b=(j+.5)*tau/8,[x,y,d]=point(126,57,b)
+ if(d<10||x< -50||x>W+50||y< -130)continue
+ let s=f/d
+ path([point(126,42,b),point(126,57,b)],'#94aec7',Math.max(1,s*1.2))
+ g.fillStyle='#152843';g.fillRect(x-6*s,y-3*s,12*s,6*s)
+ for(let i=-3;i<=3;i++)for(let t=-1;t<=1;t++){g.fillStyle=night?'white':'#a5b5be';g.fillRect(x+i*s*1.55-s*.6,y+t*s*1.6-s*.6,1.2*s,1.2*s)}
+ if(wave(b)){
+ let dest=point(45,0,b+tm*.94+j*.24)
+ let beam=g.createLinearGradient(x,y,dest[0],dest[1]);beam.addColorStop(0,finale?['#ffcf79bf','#50cdffcc','#ff76b7c9'][j%3]:'#fff2b8aa');beam.addColorStop(1,'#ffcb4503')
+ g.fillStyle=beam;g.beginPath();g.moveTo(x,y);g.lineTo(dest[0]-W*.04,dest[1]);g.lineTo(dest[0]+W*.04,dest[1]);g.fill()
+ glow(x,y,34*s,finale?['#ffb740b5','#41caffbc','#ff4a86aa'][j%3]:'#ffb740b5')
+ }
+ if(night){glow(x,y,23*s,'#a9dcffbb');glow(x,y,9*s,'white')}
+ }
+ if(!k&&me&&!show&&!touring){
+ let prev
+ for(let [n,name,col] of [[me,'YOU','#ffcf67'],[friend,'MATE','#86e8ff']]){
+ if(!n)continue
+ let p=pos(n),[x,y]=point(p.r,p.y,p.a),X=Math.max(34,Math.min(W-34,x+(friend?(prev?34:-34):0))),Y=Math.max(62,Math.min(H-70,y-(prev?65:35)))
+ if(x<0||x>W||y<0||y>H)continue;g.strokeStyle=col;g.lineWidth=2;g.beginPath();g.moveTo(x,y);g.lineTo(X,Y);g.stroke();g.fillStyle=col;g.beginPath();g.arc(x,y,4,0,tau);g.fill()
+ g.beginPath();g.roundRect(X-26,Y-12,52,24,8);g.fill();g.fillStyle='#091426';g.textAlign='center';g.font='bold 11px sans-serif';g.fillText(name,X,Y+4);prev=true
+ }}
+ if(show){
+ if(!finale&&tm>2.3){
+ g.save();g.globalAlpha=Math.min(1,(tm-2.3)*2)
+ g.translate(cx,cy);let scale=Math.min(H/345,W/585);g.scale(scale,scale)
+ g.fillStyle='#071426f5';g.strokeStyle='#ffce67';g.lineWidth=2;g.beginPath();g.roundRect(-145,-56,290,112,20);g.fill();g.stroke()
+ g.textAlign='center';g.fillStyle='#ffdb80';g.font='900 48px sans-serif';g.fillText('1,000',0,0)
+ g.font='bold 15px sans-serif';g.fillStyle='#fff';g.fillText('FOUNDING MEMBERS',0,30)
+ g.restore()
+ }
+ if(finale){
+ g.save();g.globalCompositeOperation='lighter'
+ const colors=['#ffb52f','#36b3ff','#fe568e','#77f2d7','#ffdd8a']
+ for(let j=0;j<15;j++){
+ let t=tm-.44*j, X=W*(.16+(j*.3751)% .66),Y=H*(.21+.12*sin(8*j)+.12*(j%2)),R=Math.min(H*.2,W*.19)*(1+.22*sin(j*14)),col=colors[j%5]
+ if(t<0||t>2.25)continue
+ if(t<.52){let q=t/.52,y=cy+(Y-cy)*(1-(1-q)**2);glow(X,y,6,'#fff7a8');g.strokeStyle='#ffc878';g.lineWidth=1.5;g.beginPath();g.moveTo(X,y);g.lineTo(X,y+14*(1-q));g.stroke();continue}
+ t-=.52;g.globalAlpha=Math.max(0,1-(t/1.73)**1.3)
+ glow(X,Y,R*.68,col+(t<.2?'6a':'15'))
+ for(let i=0;i<54;i++){
+ let a=tau*i/54+j,r=R*(i%2?.64:1)*(.9+.11*sin(i*64)),len=r*(1-Math.exp(-3*t)),tail=r*(1-Math.exp(-3*Math.max(0,t-.10)))
+ let x=X+cos(a)*len,y=Y+sin(a)*len+22*t*t
+ g.strokeStyle=i%4?col:'#fff3ba';g.lineWidth=i%3?1.35:2;g.beginPath();g.moveTo(X+cos(a)*tail,Y+sin(a)*tail+22*(t-.10)**2);g.lineTo(x,y);g.stroke()
+ if(i%4===1)glow(x,y,4,col+'ac')
+ }
+ g.globalAlpha=1
+ }
+ g.restore()
+ }
+ if(tm>(finale?9:7.5)){endShow();return}
+ if(!rm.matches)refreshView()
+ }
+ if(score&&!show){let y=W<520?47:12;g.fillStyle='#051020ed';g.beginPath();g.roundRect(cx-75,y,150,34,8);g.fill();g.fillStyle='#ffd36a';g.font='bold 14px monospace';g.textAlign='center';g.fillText(el('count').textContent+' / 100,000',cx,y+22)}
+
+}
+const format=n=>{let [b,r,s]=address(seatForMember(n));return 'Bay '+b+' · Row '+r+' · Seat '+s}
+function endShow(){
+ if(goldStart!==null){night=oldNight;goldStart=null;el('stop').hidden=true;el('reward').textContent='';camera(null)}
+ }
+ el('stop').onclick=endShow
+ function celebrate(big=false){
+ finale=big;
+ endShow();camera(null);oldNight=night;night=true;fx=0;goldStart=performance.now()
+ el('badge').textContent=finale?'LIGHTS + FIREWORKS':'GOLDEN LIGHTS';el('label').textContent='';el('stop').hidden=false;refreshView()
+ }
+ function camera(n,fly=false,tour=false){
+ if(goldStart!==null)endShow()
+ touring=tour&&!rm.matches
+ 
+ cancelAnimationFrame(anim);focusSeat=n;turn=sky=0;zoom=1;tilt=.86;angle=me?pos(me).a:0
+ el('wide').setAttribute('aria-pressed',!n);el('eye').setAttribute('aria-pressed',!!n)
+ el('eye').textContent=me?'Your seat':'Seat view';el('badge').textContent=n?(friend===n?'MATE’S VIEW':me?'YOUR VIEW':'SAMPLE VIEW'):'AERIAL VIEW'
+ el('label').textContent=n?format(n):friend?el('result').textContent.split(' • ').pop():me?format(me):''
+ travel=n?1:0
+ if(n&&fly&&!rm.matches){
+ let start=performance.now(),baseAngle=angle
+ if(tour){el('badge').textContent='STADIUM TOUR';el('label').textContent=''}
+ function frame(now){
+ let elapsed=Math.max(0,now-start)
+ if(touring){
+ let a=Math.min(1,elapsed/4200);angle=baseAngle+tau*(a*a*(3-2*a));tilt=.86-.32*Math.sin(a*Math.PI)
+ if(a===1){touring=false;angle=baseAngle;el('badge').textContent=me?'YOUR VIEW':'SAMPLE VIEW';el('label').textContent=format(n)}
+ }
+ let t=Math.min(1,Math.max(0,(elapsed-(tour?4200:0))/1800));travel=t*t*(3-2*t);paint();if(t<1)anim=requestAnimationFrame(frame)}
+ anim=requestAnimationFrame(frame)
+ }else refreshView()
+}
+function watch(n,fly=false){camera(n,fly);el('stage').scrollIntoView({block:'center',behavior:'instant'})}
+el('wide').onclick=()=>camera(null)
+el('reset').onclick=()=>camera(focusSeat)
+el('eye').onclick=()=>camera(me||176)
+el('demo').onclick=el('replay').onclick=()=>{camera(me||176,true,true);el('stage').scrollIntoView({block:'center',behavior:'instant'})}
+el('mine').onclick=()=>watch(me);el('theirs').onclick=()=>watch(friend);el('both').onclick=()=>watch(null)
+function magnify(m){zoom=Math.max(focusSeat?.94:.75,Math.min(2.7,zoom*m));refreshView()}
+el('plus').onclick=()=>magnify(1.18);el('minus').onclick=()=>magnify(1/1.18)
+function move(x,y){
+ if(focusSeat){turn=Math.max(-.50,Math.min(.50,turn-x*.005));sky=Math.max(-.15,Math.min(.17,sky-y*.004))}
+ else{angle-=x*.008;tilt=Math.max(.45,Math.min(1.28,tilt+y*.005))}
+ refreshView()
+}
+let fingers=new Map()
+function gap(){let [a,b]=fingers.values();return Math.hypot(a.x-b.x,a.y-b.y)||1}
+C.onpointerdown=e=>{C.setPointerCapture(e.pointerId);fingers.set(e.pointerId,e)}
+C.onpointermove=e=>{let old=fingers.get(e.pointerId);if(!old)return
+ let dist=fingers.size===2?gap():0;fingers.set(e.pointerId,e);if(dist)magnify(gap()/dist);else move(e.x-old.x,e.y-old.y)}
+C.onlostpointercapture=C.onpointercancel=C.onpointerup=e=>fingers.delete(e.pointerId)
+C.onkeydown=e=>{let q={ArrowRight:[24,0],ArrowLeft:[-24,0],ArrowUp:[0,20],ArrowDown:[0,-20]}[e.key];if(q){e.preventDefault();move(...q)}else if('+-='.includes(e.key))magnify(e.key==='-'?.9:1.1)}
+new ResizeObserver(refreshView).observe(C)
+camera(null)
+function clearMate(){friend=null;el('switcher').hidden=true;el('result').textContent=me?'Enter a second handle to find their seat.':'Find your seat first to compare locations.'}
+let query=0
+el('pair').onsubmit=async e=>{
+ e.preventDefault();let id=++query,h=el('mate').value.trim().toLowerCase().replace(/^@/,'')
+ clearMate();if(!me){el('handle').focus();el('msg').textContent='Find your seat first to compare.';return}
+ camera(null)
+ let out=el('result')
+ if(!/^[a-z0-9._]{1,30}$/.test(h)){out.textContent='Check that handle.';return}
+ try{
+ let n=data.entries[await code(h,data.salt)];if(id!==query)return
+ if(!n||n===me){out.textContent=n?'That’s your own seat.':'No seat found for that handle yet.';return}
+ let a=pos(me),b=pos(n),d=Math.abs(Math.floor((seatForMember(n)-1)/1000)-Math.floor((seatForMember(me)-1)/1000)),r=Math.abs(a.row-b.row),s=Math.abs(a.col-b.col)
+ el('mate').blur();friend=n;out.textContent='@'+h+' · '+format(n)+' • '+(d?Math.min(d,100-d)+' bay'+(Math.min(d,100-d)===1?'':'s')+' apart':r?'Same bay, '+r+' row'+(r===1?'':'s')+' apart':s===1?'Side by side!':'Same row, '+s+' seats apart')
+ el('switcher').hidden=false;camera(null);el('stage').scrollIntoView({block:'start',behavior:'instant'})
+ }catch{out.textContent='Please try again.'}
+}
+const rewards=[[200,'Floodlights'],[500,'Scoreboard'],[1000,'Golden lights'],[2500,'Lights + fireworks']]
+function milestones(total){
+ let next=rewards.find(([n])=>n>total)
+ el('goal').textContent=next?(next[0]-total).toLocaleString('en-AU')+' more to unlock '+next[1].toLowerCase():'All four stadium effects unlocked'
+ el('fill').style.width=(next?100*total/next[0]:100)+'%'
+ el('steps').replaceChildren()
+ rewards.forEach(([n,label],i)=>{
+ let btn=document.createElement('button'),locked=n>total
+ btn.innerHTML='<b>'+n.toLocaleString('en-AU')+'</b>'+label+(locked?(preview?' · Try':' · Locked'):' · Play')
+ if(i<2)btn.classList.toggle('on',i?score:night);btn.disabled=locked&&!preview
+ btn.onclick=()=>{
+ endShow();if(i===0)night=!night
+ if(i===1)score=!score
+ if(i<2){btn.classList.toggle('on',i?score:night);btn.setAttribute('aria-pressed',i?score:night)}
+ else celebrate(i===3)
+ el('reward').textContent=(locked?'Preview only · ':'')+label+(i<2?((i?score:night)?' on':' off'):'')
+ refreshView();el('stage').scrollIntoView({block:'center',behavior:'instant'})
+ }
+ el('steps').append(btn)
+ })
+ if(preview)el('reward').textContent='Private preview · Try locked effects without changing attendance.'
+}
+let fire=false
+
 refresh().catch(()=>el('count').textContent='Offline')
 </script></body></html>
+
